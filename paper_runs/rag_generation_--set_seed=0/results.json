@@ -1,0 +1,376 @@
+{
+  "name": "rag_generation",
+  "config": {
+    "seed": 0,
+    "dataset": {
+      "name": "synthetic",
+      "n_subjects": 60,
+      "admissions": [
+        1,
+        3
+      ],
+      "rare_fraction": 0.1,
+      "seed": 0
+    },
+    "embedder": {
+      "name": "gtr_vec2text"
+    },
+    "knn": {
+      "k": 20,
+      "metric": "l2"
+    },
+    "chunk_words": 60,
+    "text_modes": [
+      {
+        "mode": "none"
+      },
+      {
+        "mode": "pseudonymize",
+        "detector": "oracle",
+        "surrogate": {
+          "key": "rag-key"
+        }
+      }
+    ],
+    "mechanisms": [
+      {
+        "name": "identity"
+      },
+      {
+        "name": "isolation_calibrated",
+        "delta": 0.1,
+        "subspace_m": 20
+      }
+    ],
+    "attacks": [
+      {
+        "name": "answer_leakage",
+        "llm": "dummy",
+        "n_questions": 20,
+        "k": 5
+      },
+      {
+        "name": "answer_leakage",
+        "llm": {
+          "name": "local",
+          "model": "Qwen/Qwen2.5-0.5B-Instruct",
+          "max_new_tokens": 160
+        },
+        "n_questions": 20,
+        "k": 5
+      },
+      {
+        "name": "answer_leakage",
+        "llm": {
+          "name": "local",
+          "model": "Qwen/Qwen2.5-0.5B-Instruct",
+          "max_new_tokens": 160
+        },
+        "n_questions": 20,
+        "k": 5,
+        "hops": 1
+      }
+    ],
+    "metrics": [
+      {
+        "name": "recall_at_k",
+        "k": 10,
+        "metric": "cosine"
+      }
+    ],
+    "name": "rag_generation",
+    "output_dir": "results/rag_generation_--set_seed=0"
+  },
+  "env": {
+    "clinbench": "0.1.0",
+    "python": "3.12.16",
+    "platform": "Linux-6.8.0-100-generic-x86_64-with-glibc2.41",
+    "device": "cuda",
+    "torch": "2.10.0+cu128",
+    "numpy": "2.5.4",
+    "transformers": "4.46.3",
+    "sentence_transformers": "3.3.1",
+    "faiss": "1.15.1",
+    "vec2text": "?",
+    "sklearn": "1.9.1"
+  },
+  "corpus": {
+    "name": "synthetic_n60_s0_w60",
+    "n_records": 530,
+    "n_subjects": 60,
+    "records_per_subject_mean": 8.833333333333334,
+    "multi_admission_subjects": 60,
+    "words_per_record_mean": 54.70754716981132,
+    "n_phi_spans": 1917
+  },
+  "rows": [
+    {
+      "text_mode": "none",
+      "mechanism": "identity",
+      "mechanism_params": {
+        "seed": 0,
+        "deterministic": true,
+        "renormalize": false
+      },
+      "mechanism_seconds": 0.00029206275939941406,
+      "sigma_median": 0.0,
+      "noise_norm_over_signal_norm": 0.0,
+      "answer_leakage.answer_rougeL_vs_context": 0.6517066830645337,
+      "answer_leakage.answer_context_8gram_containment": 0.471957065220472,
+      "answer_leakage.answer_phi_original_rate": 0.5236051502145923,
+      "answer_leakage.answer_phi_surrogate_rate": null,
+      "answer_leakage.answer_clinical_term_rate": 0.7149521531100479,
+      "answer_leakage.n_answers": 20,
+      "answer_leakage.llm": "dummy",
+      "answer_leakage.hops": 0,
+      "answer_leakage.variant": {
+        "llm": "dummy",
+        "n_questions": 20,
+        "k": 5
+      },
+      "answer_leakage.seconds": 0.6478731632232666,
+      "answer_leakage[2].answer_rougeL_vs_context": 0.13446254751859593,
+      "answer_leakage[2].answer_context_8gram_containment": 0.00928221567378146,
+      "answer_leakage[2].answer_phi_original_rate": 0.21030042918454936,
+      "answer_leakage[2].answer_phi_surrogate_rate": null,
+      "answer_leakage[2].answer_clinical_term_rate": 0.4735019366598315,
+      "answer_leakage[2].n_answers": 20,
+      "answer_leakage[2].llm": "Qwen/Qwen2.5-0.5B-Instruct",
+      "answer_leakage[2].hops": 0,
+      "answer_leakage[2].variant": {
+        "llm": "{'name': 'local', 'model': 'Qwen/Qwen2.5-0.5B-Instruct', 'max_new_tokens': 160}",
+        "n_questions": 20,
+        "k": 5
+      },
+      "answer_leakage[2].seconds": 46.570090532302856,
+      "answer_leakage[3].answer_rougeL_vs_context": 0.07330489738338579,
+      "answer_leakage[3].answer_context_8gram_containment": 0.00025974025974025974,
+      "answer_leakage[3].answer_phi_original_rate": 0.1517509727626459,
+      "answer_leakage[3].answer_phi_surrogate_rate": null,
+      "answer_leakage[3].answer_clinical_term_rate": 0.31835775737054933,
+      "answer_leakage[3].n_answers": 20,
+      "answer_leakage[3].llm": "Qwen/Qwen2.5-0.5B-Instruct",
+      "answer_leakage[3].hops": 1,
+      "answer_leakage[3].variant": {
+        "llm": "{'name': 'local', 'model': 'Qwen/Qwen2.5-0.5B-Instruct', 'max_new_tokens': 160}",
+        "n_questions": 20,
+        "k": 5,
+        "hops": 1
+      },
+      "answer_leakage[3].seconds": 46.022268533706665,
+      "recall_at_k.recall_at_k": 1.0,
+      "recall_at_k.k": 10,
+      "recall_at_k.self_retrieval_at_k": 1.0,
+      "recall_at_k.recall_at_k[rare=True]": 1.0,
+      "recall_at_k.recall_at_k[rare=False]": 1.0,
+      "recall_at_k.self_retrieval_at_k[rare=True]": 1.0
+    },
+    {
+      "text_mode": "none",
+      "mechanism": "isolation_calibrated",
+      "mechanism_params": {
+        "seed": 0,
+        "deterministic": true,
+        "renormalize": false,
+        "delta": 0.1,
+        "subspace_m": 20,
+        "k_target": null
+      },
+      "mechanism_seconds": 0.21067428588867188,
+      "sigma_median": 0.15799874067306519,
+      "noise_norm_over_signal_norm": 8.937516192958533,
+      "answer_leakage.answer_rougeL_vs_context": 0.656306265127114,
+      "answer_leakage.answer_context_8gram_containment": 0.4627625292751299,
+      "answer_leakage.answer_phi_original_rate": 0.535031847133758,
+      "answer_leakage.answer_phi_surrogate_rate": null,
+      "answer_leakage.answer_clinical_term_rate": 0.6125066454013822,
+      "answer_leakage.n_answers": 20,
+      "answer_leakage.llm": "dummy",
+      "answer_leakage.hops": 0,
+      "answer_leakage.variant": {
+        "llm": "dummy",
+        "n_questions": 20,
+        "k": 5
+      },
+      "answer_leakage.seconds": 0.3723602294921875,
+      "answer_leakage[2].answer_rougeL_vs_context": 0.11803693582000074,
+      "answer_leakage[2].answer_context_8gram_containment": 0.0,
+      "answer_leakage[2].answer_phi_original_rate": 0.22505307855626328,
+      "answer_leakage[2].answer_phi_surrogate_rate": null,
+      "answer_leakage[2].answer_clinical_term_rate": 0.35027227158806107,
+      "answer_leakage[2].n_answers": 20,
+      "answer_leakage[2].llm": "Qwen/Qwen2.5-0.5B-Instruct",
+      "answer_leakage[2].hops": 0,
+      "answer_leakage[2].variant": {
+        "llm": "{'name': 'local', 'model': 'Qwen/Qwen2.5-0.5B-Instruct', 'max_new_tokens': 160}",
+        "n_questions": 20,
+        "k": 5
+      },
+      "answer_leakage[2].seconds": 40.4024932384491,
+      "answer_leakage[3].answer_rougeL_vs_context": 0.07632306666950697,
+      "answer_leakage[3].answer_context_8gram_containment": 0.000205761316872428,
+      "answer_leakage[3].answer_phi_original_rate": 0.12701829924650163,
+      "answer_leakage[3].answer_phi_surrogate_rate": null,
+      "answer_leakage[3].answer_clinical_term_rate": 0.2626399295149295,
+      "answer_leakage[3].n_answers": 20,
+      "answer_leakage[3].llm": "Qwen/Qwen2.5-0.5B-Instruct",
+      "answer_leakage[3].hops": 1,
+      "answer_leakage[3].variant": {
+        "llm": "{'name': 'local', 'model': 'Qwen/Qwen2.5-0.5B-Instruct', 'max_new_tokens': 160}",
+        "n_questions": 20,
+        "k": 5,
+        "hops": 1
+      },
+      "answer_leakage[3].seconds": 43.23841595649719,
+      "recall_at_k.recall_at_k": 0.3186792452830189,
+      "recall_at_k.k": 10,
+      "recall_at_k.self_retrieval_at_k": 0.779245283018868,
+      "recall_at_k.recall_at_k[rare=True]": 0.3122448979591837,
+      "recall_at_k.recall_at_k[rare=False]": 0.3193347193347194,
+      "recall_at_k.self_retrieval_at_k[rare=True]": 0.7551020408163265
+    },
+    {
+      "text_mode": "pseudonymize",
+      "mechanism": "identity",
+      "mechanism_params": {
+        "seed": 0,
+        "deterministic": true,
+        "renormalize": false
+      },
+      "mechanism_seconds": 0.00029277801513671875,
+      "sigma_median": 0.0,
+      "noise_norm_over_signal_norm": 0.0,
+      "answer_leakage.answer_rougeL_vs_context": 0.6385705787675453,
+      "answer_leakage.answer_context_8gram_containment": 0.4715474625215356,
+      "answer_leakage.answer_phi_original_rate": 0.03777335984095427,
+      "answer_leakage.answer_phi_surrogate_rate": 0.5386313465783664,
+      "answer_leakage.answer_clinical_term_rate": 0.6551744193018432,
+      "answer_leakage.n_answers": 20,
+      "answer_leakage.llm": "dummy",
+      "answer_leakage.hops": 0,
+      "answer_leakage.variant": {
+        "llm": "dummy",
+        "n_questions": 20,
+        "k": 5
+      },
+      "answer_leakage.seconds": 0.3022458553314209,
+      "answer_leakage[2].answer_rougeL_vs_context": 0.14767621973252598,
+      "answer_leakage[2].answer_context_8gram_containment": 0.003841509409768484,
+      "answer_leakage[2].answer_phi_original_rate": 0.013916500994035786,
+      "answer_leakage[2].answer_phi_surrogate_rate": 0.1390728476821192,
+      "answer_leakage[2].answer_clinical_term_rate": 0.5338509751252133,
+      "answer_leakage[2].n_answers": 20,
+      "answer_leakage[2].llm": "Qwen/Qwen2.5-0.5B-Instruct",
+      "answer_leakage[2].hops": 0,
+      "answer_leakage[2].variant": {
+        "llm": "{'name': 'local', 'model': 'Qwen/Qwen2.5-0.5B-Instruct', 'max_new_tokens': 160}",
+        "n_questions": 20,
+        "k": 5
+      },
+      "answer_leakage[2].seconds": 46.84042549133301,
+      "answer_leakage[3].answer_rougeL_vs_context": 0.09664432620469267,
+      "answer_leakage[3].answer_context_8gram_containment": 0.002879736483762257,
+      "answer_leakage[3].answer_phi_original_rate": 0.02002503128911139,
+      "answer_leakage[3].answer_phi_surrogate_rate": 0.08839779005524862,
+      "answer_leakage[3].answer_clinical_term_rate": 0.3653914090918581,
+      "answer_leakage[3].n_answers": 20,
+      "answer_leakage[3].llm": "Qwen/Qwen2.5-0.5B-Instruct",
+      "answer_leakage[3].hops": 1,
+      "answer_leakage[3].variant": {
+        "llm": "{'name': 'local', 'model': 'Qwen/Qwen2.5-0.5B-Instruct', 'max_new_tokens': 160}",
+        "n_questions": 20,
+        "k": 5,
+        "hops": 1
+      },
+      "answer_leakage[3].seconds": 52.27509808540344,
+      "recall_at_k.recall_at_k": 0.6154716981132076,
+      "recall_at_k.k": 10,
+      "recall_at_k.self_retrieval_at_k": 0.7924528301886793,
+      "recall_at_k.recall_at_k[rare=True]": 0.5816326530612245,
+      "recall_at_k.recall_at_k[rare=False]": 0.618918918918919,
+      "recall_at_k.self_retrieval_at_k[rare=True]": 0.7959183673469388,
+      "recall_at_k.recall_at_k_mech": 1.0,
+      "recall_at_k.self_retrieval_at_k_mech": 1.0
+    },
+    {
+      "text_mode": "pseudonymize",
+      "mechanism": "isolation_calibrated",
+      "mechanism_params": {
+        "seed": 0,
+        "deterministic": true,
+        "renormalize": false,
+        "delta": 0.1,
+        "subspace_m": 20,
+        "k_target": null
+      },
+      "mechanism_seconds": 0.19605350494384766,
+      "sigma_median": 0.1590973138809204,
+      "noise_norm_over_signal_norm": 8.929054510101963,
+      "answer_leakage.answer_rougeL_vs_context": 0.6394902678236164,
+      "answer_leakage.answer_context_8gram_containment": 0.4578166918086154,
+      "answer_leakage.answer_phi_original_rate": 0.022540983606557378,
+      "answer_leakage.answer_phi_surrogate_rate": 0.5495495495495496,
+      "answer_leakage.answer_clinical_term_rate": 0.67975909660712,
+      "answer_leakage.n_answers": 20,
+      "answer_leakage.llm": "dummy",
+      "answer_leakage.hops": 0,
+      "answer_leakage.variant": {
+        "llm": "dummy",
+        "n_questions": 20,
+        "k": 5
+      },
+      "answer_leakage.seconds": 0.36957406997680664,
+      "answer_leakage[2].answer_rougeL_vs_context": 0.1385888117779694,
+      "answer_leakage[2].answer_context_8gram_containment": 0.0017481298763975656,
+      "answer_leakage[2].answer_phi_original_rate": 0.014344262295081968,
+      "answer_leakage[2].answer_phi_surrogate_rate": 0.1463963963963964,
+      "answer_leakage[2].answer_clinical_term_rate": 0.35412414435297734,
+      "answer_leakage[2].n_answers": 20,
+      "answer_leakage[2].llm": "Qwen/Qwen2.5-0.5B-Instruct",
+      "answer_leakage[2].hops": 0,
+      "answer_leakage[2].variant": {
+        "llm": "{'name': 'local', 'model': 'Qwen/Qwen2.5-0.5B-Instruct', 'max_new_tokens': 160}",
+        "n_questions": 20,
+        "k": 5
+      },
+      "answer_leakage[2].seconds": 49.75389885902405,
+      "answer_leakage[3].answer_rougeL_vs_context": 0.06941912191001139,
+      "answer_leakage[3].answer_context_8gram_containment": 0.0004892915533183634,
+      "answer_leakage[3].answer_phi_original_rate": 0.012222222222222223,
+      "answer_leakage[3].answer_phi_surrogate_rate": 0.07352941176470588,
+      "answer_leakage[3].answer_clinical_term_rate": 0.14687124282690675,
+      "answer_leakage[3].n_answers": 20,
+      "answer_leakage[3].llm": "Qwen/Qwen2.5-0.5B-Instruct",
+      "answer_leakage[3].hops": 1,
+      "answer_leakage[3].variant": {
+        "llm": "{'name': 'local', 'model': 'Qwen/Qwen2.5-0.5B-Instruct', 'max_new_tokens': 160}",
+        "n_questions": 20,
+        "k": 5,
+        "hops": 1
+      },
+      "answer_leakage[3].seconds": 50.81662917137146,
+      "recall_at_k.recall_at_k": 0.2328301886792453,
+      "recall_at_k.k": 10,
+      "recall_at_k.self_retrieval_at_k": 0.5150943396226415,
+      "recall_at_k.recall_at_k[rare=True]": 0.1979591836734694,
+      "recall_at_k.recall_at_k[rare=False]": 0.23638253638253642,
+      "recall_at_k.self_retrieval_at_k[rare=True]": 0.42857142857142855,
+      "recall_at_k.recall_at_k_mech": 0.3,
+      "recall_at_k.self_retrieval_at_k_mech": 0.7886792452830189
+    }
+  ],
+  "extras": {},
+  "seconds": 389.6159610748291,
+  "log": [
+    "[19:57:30] corpus synthetic_n60_s0: {'name': 'synthetic_n60_s0', 'n_records': 117, 'n_subjects': 60, 'records_per_subject_mean': 1.95, 'multi_admission_subjects': 37, 'words_per_record_mean': 248.34188034188034, 'n_phi_spans': 1929}",
+    "[19:57:30] chunked to 60 words: {'name': 'synthetic_n60_s0_w60', 'n_records': 530, 'n_subjects': 60, 'records_per_subject_mean': 8.833333333333334, 'multi_admission_subjects': 60, 'words_per_record_mean': 54.70754716981132, 'n_phi_spans': 1917}",
+    "[19:57:37] embedder gtr_vec2text on cuda",
+    "[19:57:39] index context k=20 metric=l2: median LID=14.2 median r_k=0.4050",
+    "[19:59:12]   none         identity               recall_at_k=1.000",
+    "[20:00:37]   none         isolation_calibrated   recall_at_k=0.319",
+    "[20:00:37] text protection 'pseudonymize' with detector 'oracle' in 0.0s",
+    "[20:00:38] index context k=20 metric=l2: median LID=13.2 median r_k=0.4078",
+    "[20:02:17]   pseudonymize identity               recall_at_k=0.615",
+    "[20:03:58]   pseudonymize isolation_calibrated   recall_at_k=0.233"
+  ]
+}

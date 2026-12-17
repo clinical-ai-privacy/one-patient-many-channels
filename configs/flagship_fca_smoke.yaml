@@ -1,0 +1,13 @@
+# Laptop smoke of the flagship: hash embedder, no model downloads, ~1-2 min.
+extends: flagship_fca.yaml
+dataset: {name: synthetic, n_subjects: 80, admissions: [2, 4], rare_fraction: 0.12, seed: 0}
+embedder: {name: hash, dim: 128}
+chunk_words: 60
+attacks:
+  - {name: nn_reident}
+  - {name: content_linkage}
+  - {name: coretrieval, k: 10, queries_per_record: 2, cluster: false}
+  - {name: coretrieval, k: 10, queries_per_record: 2, cluster: false, bucket_B: 10}
+  - {name: token_linkage, n_custodians: 3, threshold: 2, n_open: 10, n_pet: 10, n_erase: 2, max_tokens: 300}
+  - {name: session_km, K: 3, m: 2, extra_s: 3, source: entities, top_terms: 40}
+  - {name: answer_leakage, llm: dummy, n_questions: 20, k: 5}

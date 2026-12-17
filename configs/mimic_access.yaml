@@ -1,0 +1,8 @@
+# The B=12 access view only, with within-bucket negatives matched to the bucket of each
+# same-subject pair (unmatched negatives would measure bucket size).
+extends: flagship_fca_mimic4.yaml
+mechanisms:
+  - {name: identity}
+  - {name: gaussian_subject, eps: 4.5, delta: 9.0e-7}
+attacks:
+  - {name: coretrieval, k: 10, queries_per_record: 3, cluster: false, query_modes: [sentence], cross_record_only: true, bucket_B: 12}

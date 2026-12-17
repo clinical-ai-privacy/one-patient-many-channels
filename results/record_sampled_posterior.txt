@@ -1,0 +1,5 @@
+# python scripts/record_sampled_posterior.py   (PMC-Patients, N = 800, B = 12, tau = 0.09, 20 bucket draws per seed)
+seed 0: N=800, chunks=4869, share above tau 0.411
+seed 1: N=800, chunks=4807, share above tau 0.403
+seed 2: N=800, chunks=4926, share above tau 0.410
+mean 0.408

@@ -1,0 +1,19 @@
+# Full pipeline: retrieval over the protected index + a local LLM answering ordinary
+# clinical questions; answer-level leakage measured. `llm: dummy` is the echo reader, a baseline.
+seed: 0
+dataset: {name: synthetic, n_subjects: 60, admissions: [1, 3], rare_fraction: 0.1, seed: 0}
+embedder: {name: gtr_vec2text}
+knn: {k: 20, metric: l2}
+chunk_words: 60
+text_modes:
+  - {mode: none}
+  - {mode: pseudonymize, detector: oracle, surrogate: {key: rag-key}}
+mechanisms:
+  - {name: identity}
+  - {name: isolation_calibrated, delta: 0.1, subspace_m: 20}
+attacks:
+  - {name: answer_leakage, llm: dummy, n_questions: 20, k: 5}
+  - {name: answer_leakage, llm: {name: local, model: Qwen/Qwen2.5-0.5B-Instruct, max_new_tokens: 160}, n_questions: 20, k: 5}
+  - {name: answer_leakage, llm: {name: local, model: Qwen/Qwen2.5-0.5B-Instruct, max_new_tokens: 160}, n_questions: 20, k: 5, hops: 1}
+metrics:
+  - {name: recall_at_k, k: 10, metric: cosine}

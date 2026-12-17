@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite them as below."
+title: "One Patient, Many Channels: code and aggregate results"
+version: "1.1.0"
+authors:
+  - family-names: Zamroz
+    given-names: Pavlo
+    orcid: "https://orcid.org/0009-0008-8722-5769"
+    affiliation: "Lviv Polytechnic National University"
+  - family-names: Vaton
+    given-names: Sandrine
+    orcid: "https://orcid.org/0000-0001-8940-6004"
+    affiliation: "IMT Atlantique"
+  - family-names: Kallas
+    given-names: Kassem
+    orcid: "https://orcid.org/0000-0001-7689-4125"
+    affiliation: "Inserm UMR 1101 LaTIM"
+repository-code: "https://github.com/clinical-ai-privacy/one-patient-many-channels"
+abstract: >-
+  Code and aggregate results for the paper "One Patient, Many Channels: Composing Per-Patient
+  Re-Identification Risk across the Outputs of Clinical Retrieval-Augmented Generation". The code is licensed under
+  the PolyForm Noncommercial License 1.0.0, and the aggregate results under Creative Commons
+  Attribution-NonCommercial 4.0. The repository contains no patient data.
+license: PolyForm-Noncommercial-1.0.0

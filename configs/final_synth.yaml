@@ -1,0 +1,26 @@
+# Per-patient ledger on synthetic notes: patient-level noise sweep, bucket at the bound, the
+# composition of k^m and buckets. eps 3.29 = ln(N tau) for N = 300, the largest the ledger admits.
+seed: 0
+dataset: {name: synthetic, n_subjects: 300, admissions: [2, 6], rare_fraction: 0.10, seed: 0}
+embedder: {name: gtr_vec2text}
+knn: {k: 20, metric: l2}
+chunk_words: 60
+text_modes:
+  - {mode: pseudonymize, detector: oracle, surrogate: {key: final-key}}
+mechanisms:
+  - {name: identity}
+  - {name: gaussian_subject, eps: 1.0}
+  - {name: gaussian_subject, eps: 3.29}
+  - {name: gaussian_subject, eps: 16.0}
+  - {name: gaussian_subject, eps: 64.0}
+  - {name: gaussian_subject, eps: 256.0}
+attacks:
+  - {name: nn_reident}
+  - {name: coretrieval, k: 10, queries_per_record: 3, cluster: false, query_modes: [sentence]}
+  - {name: coretrieval, k: 10, queries_per_record: 3, cluster: false, query_modes: [sentence], bucket_B: 12}
+  - {name: token_linkage, n_custodians: 3, threshold: 2, n_open: 30, n_pet: 30, n_erase: 3}
+  - {name: session_km, K: 5, m: 2, extra_s: 3, source: entities, top_terms: 25}
+  - {name: session_km, K: 12, m: 2, extra_s: 3, source: entities, top_terms: 25}
+  - {name: anonymity_composition, Ks: [5, 12], Bs: [0, 12, 20], m: 2, top_terms: 25}
+metrics:
+  - {name: recall_at_k, k: 10, metric: cosine}

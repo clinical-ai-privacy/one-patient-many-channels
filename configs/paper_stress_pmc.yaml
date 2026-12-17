@@ -1,0 +1,26 @@
+# Paper: how robust is the 0.785? Query-model sensitivity, distant chunks, same-article
+# negatives, bucket-size sweep and its overhead, on real text.
+seed: 0
+dataset: {name: pmc_patients, max_records: 800, seed: 0}
+embedder: {name: gtr_vec2text}
+knn: {k: 20, metric: l2}
+chunk_words: 60
+text_modes:
+  - {mode: pseudonymize, detector: {name: hf_ner}, surrogate: {key: paper-key}}
+mechanisms:
+  - {name: identity}
+  - {name: isolation_calibrated, delta: 0.1, subspace_m: 20}
+attacks:
+  - {name: coretrieval, k: 10, queries_per_record: 3, cluster: false}
+  - {name: coretrieval, k: 10, queries_per_record: 3, cluster: false, query_modes: [self]}
+  - {name: coretrieval, k: 10, queries_per_record: 3, cluster: false, query_modes: [sentence]}
+  - {name: coretrieval, k: 10, cluster: false, query_modes: [heldout]}
+  - {name: coretrieval, k: 10, queries_per_record: 3, cluster: false, query_modes: [sentence], min_chunk_gap: 2}
+  - {name: coretrieval, k: 10, cluster: false, query_modes: [heldout], min_chunk_gap: 2}
+  - {name: coretrieval, k: 10, queries_per_record: 3, cluster: false, query_modes: [sentence], bucket_B: 5}
+  - {name: coretrieval, k: 10, queries_per_record: 3, cluster: false, query_modes: [sentence], bucket_B: 10}
+  - {name: coretrieval, k: 10, queries_per_record: 3, cluster: false, query_modes: [sentence], bucket_B: 20}
+  - {name: coretrieval, k: 10, queries_per_record: 3, cluster: false, query_modes: [sentence], pad_alpha: 0.05}
+  - {name: coretrieval, k: 10, queries_per_record: 3, cluster: false, query_modes: [sentence], drop_rho: 0.5}
+metrics:
+  - {name: recall_at_k, k: 10, metric: cosine}

@@ -1,0 +1,14 @@
+# Identity vectors only.
+# (1) Shared document vs index size: by_admission scores same-admission and cross-admission
+#     same-patient pairs separately, on ONE index and ONE query stream; mimic_small.yaml repeats
+#     this on an index of PMC size.
+# (2) Patient-scoped queries: `subject` (mean of the patient's chunks, a question about the
+#     patient) and `self` (a chunk of the record, a question about that admission).
+extends: flagship_fca_mimic4.yaml
+mechanisms:
+  - {name: identity}
+attacks:
+  - {name: coretrieval, k: 10, queries_per_record: 3, cluster: false, query_modes: [sentence], by_admission: true}
+  - {name: coretrieval, k: 10, queries_per_record: 3, cluster: false, query_modes: [heldout], by_admission: true}
+  - {name: coretrieval, k: 10, queries_per_record: 3, cluster: false, query_modes: [subject], by_admission: true}
+  - {name: coretrieval, k: 10, queries_per_record: 1, cluster: false, query_modes: [self], by_admission: true}

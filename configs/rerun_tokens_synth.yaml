@@ -1,0 +1,7 @@
+# The token test only, with the pair AUC scored on the issued tokens. Same corpus, text
+# mode and seeds as final_synth.yaml; identity vectors (the attack reads token bytes, not vectors).
+extends: final_synth.yaml
+mechanisms:
+  - {name: identity}
+attacks:
+  - {name: token_linkage, n_custodians: 3, threshold: 2, n_open: 30, n_pet: 30, n_erase: 3}

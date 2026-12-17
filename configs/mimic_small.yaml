@@ -1,0 +1,4 @@
+# mimic_followup at PMC index size: about 245 notes -> about 4,900 chunks (PMC: 4,870).
+extends: mimic_followup.yaml
+dataset:
+  max_records: 245

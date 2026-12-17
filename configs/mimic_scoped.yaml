@@ -1,0 +1,8 @@
+# Patient-scoped queries, with the co-retrieved shares (how often a pair returned
+# together is one patient), on the full index. subject: 3 and 20 questions per patient.
+extends: mimic_followup.yaml
+attacks:
+  - {name: coretrieval, k: 10, queries_per_record: 3, cluster: false, query_modes: [subject], by_admission: true}
+  - {name: coretrieval, k: 10, queries_per_record: 20, cluster: false, query_modes: [subject], by_admission: true}
+  - {name: coretrieval, k: 10, queries_per_record: 1, cluster: false, query_modes: [self], by_admission: true}
+  - {name: coretrieval, k: 10, queries_per_record: 3, cluster: false, query_modes: [sentence], by_admission: true}

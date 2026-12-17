@@ -1,0 +1,16 @@
+# Decisive end-to-end test of the surrogate chain: real LLM, only what answers show.
+seed: 0
+dataset: {name: synthetic, n_subjects: 300, admissions: [2, 6], rare_fraction: 0.10, seed: 0}
+embedder: {name: gtr_vec2text}
+knn: {k: 20, metric: l2}
+chunk_words: 60
+text_modes:
+  - {mode: pseudonymize, detector: oracle, surrogate: {key: joint-key}}
+mechanisms:
+  - {name: identity}
+  - {name: isolation_calibrated, delta: 0.1, subspace_m: 20}
+attacks:
+  - {name: joint_e2e, llm: {name: local, model: Qwen/Qwen2.5-0.5B-Instruct, max_new_tokens: 160}, q: 5, n_targets: 200}
+  - {name: joint_e2e, llm: dummy, q: 5, n_targets: 200}
+metrics:
+  - {name: recall_at_k, k: 10, metric: cosine}

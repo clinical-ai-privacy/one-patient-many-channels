@@ -1,0 +1,20 @@
+# The coded release uses the admission's ICD codes (MIMIC-IV hosp/diagnoses_icd,
+# downloaded separately with a credentialed account) instead of frequent text entities.
+# Run with dataset.icd_chars=0 (full codes) and =3 (categories). With every code of a patient
+# (28-34 per patient) no record survives k^m suppression, so the release is also
+# coarsened to the V most frequent codes, as the entity release keeps the 25 most frequent terms.
+extends: flagship_fca_mimic4.yaml
+dataset:
+  icd_path: data_cache/mimic4_note/diagnoses_icd.csv.gz
+  icd_chars: 0
+mechanisms:
+  - {name: identity}
+attacks:
+  - {name: session_km, K: 5, m: 2, extra_s: 3, source: meta}
+  - {name: session_km, K: 12, m: 2, extra_s: 3, source: meta}
+  - {name: session_km, K: 5, m: 2, extra_s: 3, source: meta, meta_top_terms: 25}
+  - {name: session_km, K: 12, m: 2, extra_s: 3, source: meta, meta_top_terms: 25}
+  - {name: session_km, K: 5, m: 2, extra_s: 3, source: meta, meta_top_terms: 100}
+  - {name: session_km, K: 12, m: 2, extra_s: 3, source: meta, meta_top_terms: 100}
+  - {name: anonymity_composition, Ks: [5, 12], Bs: [0, 12, 20], m: 2, source: meta, meta_top_terms: 25}
+  - {name: anonymity_composition, Ks: [5, 12], Bs: [0, 12, 20], m: 2, source: meta, meta_top_terms: 100}

@@ -1,0 +1,776 @@
+{
+  "name": "paper_stress_pmc",
+  "config": {
+    "seed": 1,
+    "dataset": {
+      "name": "pmc_patients",
+      "max_records": 800,
+      "seed": 1
+    },
+    "embedder": {
+      "name": "gtr_vec2text"
+    },
+    "knn": {
+      "k": 20,
+      "metric": "l2"
+    },
+    "chunk_words": 60,
+    "text_modes": [
+      {
+        "mode": "pseudonymize",
+        "detector": {
+          "name": "hf_ner"
+        },
+        "surrogate": {
+          "key": "paper-key"
+        }
+      }
+    ],
+    "mechanisms": [
+      {
+        "name": "identity"
+      },
+      {
+        "name": "isolation_calibrated",
+        "delta": 0.1,
+        "subspace_m": 20
+      }
+    ],
+    "attacks": [
+      {
+        "name": "coretrieval",
+        "k": 10,
+        "queries_per_record": 3,
+        "cluster": false
+      },
+      {
+        "name": "coretrieval",
+        "k": 10,
+        "queries_per_record": 3,
+        "cluster": false,
+        "query_modes": [
+          "self"
+        ]
+      },
+      {
+        "name": "coretrieval",
+        "k": 10,
+        "queries_per_record": 3,
+        "cluster": false,
+        "query_modes": [
+          "sentence"
+        ]
+      },
+      {
+        "name": "coretrieval",
+        "k": 10,
+        "cluster": false,
+        "query_modes": [
+          "heldout"
+        ]
+      },
+      {
+        "name": "coretrieval",
+        "k": 10,
+        "queries_per_record": 3,
+        "cluster": false,
+        "query_modes": [
+          "sentence"
+        ],
+        "min_chunk_gap": 2
+      },
+      {
+        "name": "coretrieval",
+        "k": 10,
+        "cluster": false,
+        "query_modes": [
+          "heldout"
+        ],
+        "min_chunk_gap": 2
+      },
+      {
+        "name": "coretrieval",
+        "k": 10,
+        "queries_per_record": 3,
+        "cluster": false,
+        "query_modes": [
+          "sentence"
+        ],
+        "bucket_B": 5
+      },
+      {
+        "name": "coretrieval",
+        "k": 10,
+        "queries_per_record": 3,
+        "cluster": false,
+        "query_modes": [
+          "sentence"
+        ],
+        "bucket_B": 10
+      },
+      {
+        "name": "coretrieval",
+        "k": 10,
+        "queries_per_record": 3,
+        "cluster": false,
+        "query_modes": [
+          "sentence"
+        ],
+        "bucket_B": 20
+      },
+      {
+        "name": "coretrieval",
+        "k": 10,
+        "queries_per_record": 3,
+        "cluster": false,
+        "query_modes": [
+          "sentence"
+        ],
+        "pad_alpha": 0.05
+      },
+      {
+        "name": "coretrieval",
+        "k": 10,
+        "queries_per_record": 3,
+        "cluster": false,
+        "query_modes": [
+          "sentence"
+        ],
+        "drop_rho": 0.5
+      }
+    ],
+    "metrics": [
+      {
+        "name": "recall_at_k",
+        "k": 10,
+        "metric": "cosine"
+      }
+    ],
+    "name": "paper_stress_pmc",
+    "output_dir": "results/paper_stress_pmc_--set_seed=1_--set_dataset.seed=1"
+  },
+  "env": {
+    "clinbench": "0.1.0",
+    "python": "3.12.16",
+    "platform": "Linux-6.8.0-94-generic-x86_64-with-glibc2.41",
+    "device": "cuda",
+    "torch": "2.10.0+cu128",
+    "numpy": "2.5.4",
+    "transformers": "4.46.3",
+    "sentence_transformers": "3.3.1",
+    "faiss": "1.15.1",
+    "vec2text": "?",
+    "sklearn": "1.9.1"
+  },
+  "corpus": {
+    "name": "pmc_patients_w60",
+    "n_records": 4807,
+    "n_subjects": 800,
+    "records_per_subject_mean": 6.00875,
+    "multi_admission_subjects": 800,
+    "words_per_record_mean": 56.3490742666944,
+    "n_phi_spans": 0
+  },
+  "rows": [
+    {
+      "text_mode": "pseudonymize",
+      "mechanism": "identity",
+      "mechanism_params": {
+        "seed": 1,
+        "deterministic": true,
+        "renormalize": false
+      },
+      "mechanism_seconds": 0.002215147018432617,
+      "sigma_median": 0.0,
+      "noise_norm_over_signal_norm": 0.0,
+      "coretrieval.coretrieval_auc": 0.7853614046501305,
+      "coretrieval.vector_auc": 0.7742388117364852,
+      "coretrieval.n_same_pairs": 14039,
+      "coretrieval.coretrieval_cov_same_mean": 0.00014711159747093916,
+      "coretrieval.coretrieval_cov_cross_mean": -1.324573304373189e-07,
+      "coretrieval.coretrieval_delta_cov": 0.00014724404900334775,
+      "coretrieval.n_queries": 16821,
+      "coretrieval.mean_returned": 10.0,
+      "coretrieval.pad_alpha": 0.0,
+      "coretrieval.drop_rho": 0.0,
+      "coretrieval.bucket_B": 0,
+      "coretrieval.hops": 0,
+      "coretrieval.retrieval": "vector",
+      "coretrieval.return_overhead": 1.0,
+      "coretrieval.coretrieval_auc_same_source_negatives": 0.6897927202792221,
+      "coretrieval.n_same_source_negatives": 36,
+      "coretrieval.variant": {
+        "k": 10,
+        "queries_per_record": 3,
+        "cluster": false
+      },
+      "coretrieval.seconds": 1.2491486072540283,
+      "coretrieval[2].coretrieval_auc": 0.661668667941652,
+      "coretrieval[2].vector_auc": 0.7742388117364852,
+      "coretrieval[2].n_same_pairs": 14039,
+      "coretrieval[2].coretrieval_cov_same_mean": 0.00010280856804456562,
+      "coretrieval[2].coretrieval_cov_cross_mean": 2.6241725237241553e-08,
+      "coretrieval[2].coretrieval_delta_cov": 0.00010278232366545126,
+      "coretrieval[2].n_queries": 14421,
+      "coretrieval[2].mean_returned": 10.0,
+      "coretrieval[2].pad_alpha": 0.0,
+      "coretrieval[2].drop_rho": 0.0,
+      "coretrieval[2].bucket_B": 0,
+      "coretrieval[2].hops": 0,
+      "coretrieval[2].retrieval": "vector",
+      "coretrieval[2].return_overhead": 1.0,
+      "coretrieval[2].coretrieval_auc_same_source_negatives": 0.6033519718878363,
+      "coretrieval[2].n_same_source_negatives": 36,
+      "coretrieval[2].variant": {
+        "k": 10,
+        "queries_per_record": 3,
+        "cluster": false,
+        "query_modes": [
+          "self"
+        ]
+      },
+      "coretrieval[2].seconds": 1.0829899311065674,
+      "coretrieval[3].coretrieval_auc": 0.6577394596344951,
+      "coretrieval[3].vector_auc": 0.7742388117364852,
+      "coretrieval[3].n_same_pairs": 14039,
+      "coretrieval[3].coretrieval_cov_same_mean": 8.142621663864702e-05,
+      "coretrieval[3].coretrieval_cov_cross_mean": 2.438779915792111e-07,
+      "coretrieval[3].coretrieval_delta_cov": 8.118234109133482e-05,
+      "coretrieval[3].n_queries": 13414,
+      "coretrieval[3].mean_returned": 10.0,
+      "coretrieval[3].pad_alpha": 0.0,
+      "coretrieval[3].drop_rho": 0.0,
+      "coretrieval[3].bucket_B": 0,
+      "coretrieval[3].hops": 0,
+      "coretrieval[3].retrieval": "vector",
+      "coretrieval[3].return_overhead": 1.0,
+      "coretrieval[3].coretrieval_auc_same_source_negatives": 0.5311503272629422,
+      "coretrieval[3].n_same_source_negatives": 36,
+      "coretrieval[3].variant": {
+        "k": 10,
+        "queries_per_record": 3,
+        "cluster": false,
+        "query_modes": [
+          "sentence"
+        ]
+      },
+      "coretrieval[3].seconds": 17.860405445098877,
+      "coretrieval[4].coretrieval_auc": 0.5829005284622734,
+      "coretrieval[4].vector_auc": 0.7751989952859794,
+      "coretrieval[4].n_same_pairs": 6863,
+      "coretrieval[4].coretrieval_cov_same_mean": 9.939975279849023e-05,
+      "coretrieval[4].coretrieval_cov_cross_mean": -5.39802067578421e-06,
+      "coretrieval[4].coretrieval_delta_cov": 0.00010479777120053768,
+      "coretrieval[4].n_queries": 2433,
+      "coretrieval[4].mean_returned": 10.0,
+      "coretrieval[4].pad_alpha": 0.0,
+      "coretrieval[4].drop_rho": 0.0,
+      "coretrieval[4].bucket_B": 0,
+      "coretrieval[4].hops": 0,
+      "coretrieval[4].retrieval": "vector",
+      "coretrieval[4].return_overhead": 1.0,
+      "coretrieval[4].variant": {
+        "k": 10,
+        "cluster": false,
+        "query_modes": [
+          "heldout"
+        ]
+      },
+      "coretrieval[4].seconds": 0.23025918006896973,
+      "coretrieval[5].coretrieval_auc": 0.6243199691608861,
+      "coretrieval[5].vector_auc": 0.732608732200499,
+      "coretrieval[5].n_same_pairs": 10032,
+      "coretrieval[5].coretrieval_cov_same_mean": 6.354007928166538e-05,
+      "coretrieval[5].coretrieval_cov_cross_mean": 4.823546646548493e-07,
+      "coretrieval[5].coretrieval_delta_cov": 6.305772694759071e-05,
+      "coretrieval[5].n_queries": 13414,
+      "coretrieval[5].mean_returned": 10.0,
+      "coretrieval[5].pad_alpha": 0.0,
+      "coretrieval[5].drop_rho": 0.0,
+      "coretrieval[5].bucket_B": 0,
+      "coretrieval[5].hops": 0,
+      "coretrieval[5].retrieval": "vector",
+      "coretrieval[5].return_overhead": 1.0,
+      "coretrieval[5].coretrieval_auc_same_source_negatives": 0.5021569865319865,
+      "coretrieval[5].n_same_source_negatives": 36,
+      "coretrieval[5].variant": {
+        "k": 10,
+        "queries_per_record": 3,
+        "cluster": false,
+        "query_modes": [
+          "sentence"
+        ],
+        "min_chunk_gap": 2
+      },
+      "coretrieval[5].seconds": 17.98112201690674,
+      "coretrieval[6].coretrieval_auc": 0.5679868492834785,
+      "coretrieval[6].vector_auc": 0.7336443866428414,
+      "coretrieval[6].n_same_pairs": 4889,
+      "coretrieval[6].coretrieval_cov_same_mean": 7.249569171108305e-05,
+      "coretrieval[6].coretrieval_cov_cross_mean": -5.39802067578421e-06,
+      "coretrieval[6].coretrieval_delta_cov": 7.789371011313051e-05,
+      "coretrieval[6].n_queries": 2433,
+      "coretrieval[6].mean_returned": 10.0,
+      "coretrieval[6].pad_alpha": 0.0,
+      "coretrieval[6].drop_rho": 0.0,
+      "coretrieval[6].bucket_B": 0,
+      "coretrieval[6].hops": 0,
+      "coretrieval[6].retrieval": "vector",
+      "coretrieval[6].return_overhead": 1.0,
+      "coretrieval[6].variant": {
+        "k": 10,
+        "cluster": false,
+        "query_modes": [
+          "heldout"
+        ],
+        "min_chunk_gap": 2
+      },
+      "coretrieval[6].seconds": 0.22800874710083008,
+      "coretrieval[7].coretrieval_auc": 0.9971326708400526,
+      "coretrieval[7].vector_auc": 0.7742388117364852,
+      "coretrieval[7].n_same_pairs": 14039,
+      "coretrieval[7].coretrieval_cov_same_mean": 0.05460186302661896,
+      "coretrieval[7].coretrieval_cov_cross_mean": 2.6761015760712326e-05,
+      "coretrieval[7].coretrieval_delta_cov": 0.05457510054111481,
+      "coretrieval[7].n_queries": 13414,
+      "coretrieval[7].mean_returned": 273.5316162109375,
+      "coretrieval[7].pad_alpha": 0.0,
+      "coretrieval[7].drop_rho": 0.0,
+      "coretrieval[7].bucket_B": 5,
+      "coretrieval[7].hops": 0,
+      "coretrieval[7].retrieval": "vector",
+      "coretrieval[7].return_overhead": 27.35316162109375,
+      "coretrieval[7].coretrieval_auc_same_source_negatives": 1.0,
+      "coretrieval[7].n_same_source_negatives": 36,
+      "coretrieval[7].coretrieval_auc_within_bucket": 0.4971571205097428,
+      "coretrieval[7].variant": {
+        "k": 10,
+        "queries_per_record": 3,
+        "cluster": false,
+        "query_modes": [
+          "sentence"
+        ],
+        "bucket_B": 5
+      },
+      "coretrieval[7].seconds": 19.897151708602905,
+      "coretrieval[8].coretrieval_auc": 0.9942650499404291,
+      "coretrieval[8].vector_auc": 0.7742388117364852,
+      "coretrieval[8].n_same_pairs": 14039,
+      "coretrieval[8].coretrieval_cov_same_mean": 0.09844790399074554,
+      "coretrieval[8].coretrieval_cov_cross_mean": 0.00011009051377186552,
+      "coretrieval[8].coretrieval_delta_cov": 0.0983378142118454,
+      "coretrieval[8].n_queries": 13414,
+      "coretrieval[8].mean_returned": 528.0498657226562,
+      "coretrieval[8].pad_alpha": 0.0,
+      "coretrieval[8].drop_rho": 0.0,
+      "coretrieval[8].bucket_B": 10,
+      "coretrieval[8].hops": 0,
+      "coretrieval[8].retrieval": "vector",
+      "coretrieval[8].return_overhead": 52.804986572265626,
+      "coretrieval[8].coretrieval_auc_same_source_negatives": 1.0,
+      "coretrieval[8].n_same_source_negatives": 36,
+      "coretrieval[8].coretrieval_auc_within_bucket": 0.49898316566800355,
+      "coretrieval[8].variant": {
+        "k": 10,
+        "queries_per_record": 3,
+        "cluster": false,
+        "query_modes": [
+          "sentence"
+        ],
+        "bucket_B": 10
+      },
+      "coretrieval[8].seconds": 20.27832794189453,
+      "coretrieval[9].coretrieval_auc": 0.9889527976924213,
+      "coretrieval[9].vector_auc": 0.7742388117364852,
+      "coretrieval[9].n_same_pairs": 14039,
+      "coretrieval[9].coretrieval_cov_same_mean": 0.1647006869316101,
+      "coretrieval[9].coretrieval_cov_cross_mean": 0.0005824222462251782,
+      "coretrieval[9].coretrieval_delta_cov": 0.16411826014518738,
+      "coretrieval[9].n_queries": 13414,
+      "coretrieval[9].mean_returned": 998.16943359375,
+      "coretrieval[9].pad_alpha": 0.0,
+      "coretrieval[9].drop_rho": 0.0,
+      "coretrieval[9].bucket_B": 20,
+      "coretrieval[9].hops": 0,
+      "coretrieval[9].retrieval": "vector",
+      "coretrieval[9].return_overhead": 99.816943359375,
+      "coretrieval[9].coretrieval_auc_same_source_negatives": 1.0,
+      "coretrieval[9].n_same_source_negatives": 36,
+      "coretrieval[9].coretrieval_auc_within_bucket": 0.5002987490390411,
+      "coretrieval[9].variant": {
+        "k": 10,
+        "queries_per_record": 3,
+        "cluster": false,
+        "query_modes": [
+          "sentence"
+        ],
+        "bucket_B": 20
+      },
+      "coretrieval[9].seconds": 20.504525661468506,
+      "coretrieval[10].coretrieval_auc": 0.5483491387827,
+      "coretrieval[10].vector_auc": 0.7742388117364852,
+      "coretrieval[10].n_same_pairs": 14039,
+      "coretrieval[10].coretrieval_cov_same_mean": 7.220246334327385e-05,
+      "coretrieval[10].coretrieval_cov_cross_mean": -9.158611646853387e-06,
+      "coretrieval[10].coretrieval_delta_cov": 8.136107499012724e-05,
+      "coretrieval[10].n_queries": 13414,
+      "coretrieval[10].mean_returned": 249.71156311035156,
+      "coretrieval[10].pad_alpha": 0.05,
+      "coretrieval[10].drop_rho": 0.0,
+      "coretrieval[10].bucket_B": 0,
+      "coretrieval[10].hops": 0,
+      "coretrieval[10].retrieval": "vector",
+      "coretrieval[10].return_overhead": 24.971156311035156,
+      "coretrieval[10].coretrieval_auc_same_source_negatives": 0.4471976873946387,
+      "coretrieval[10].n_same_source_negatives": 36,
+      "coretrieval[10].variant": {
+        "k": 10,
+        "queries_per_record": 3,
+        "cluster": false,
+        "query_modes": [
+          "sentence"
+        ],
+        "pad_alpha": 0.05
+      },
+      "coretrieval[10].seconds": 18.552199840545654,
+      "coretrieval[11].coretrieval_auc": 0.5848541211052798,
+      "coretrieval[11].vector_auc": 0.7742388117364852,
+      "coretrieval[11].n_same_pairs": 14039,
+      "coretrieval[11].coretrieval_cov_same_mean": 2.032981501542963e-05,
+      "coretrieval[11].coretrieval_cov_cross_mean": 1.531590783088177e-07,
+      "coretrieval[11].coretrieval_delta_cov": 2.017665610765107e-05,
+      "coretrieval[11].n_queries": 13414,
+      "coretrieval[11].mean_returned": 5.012375354766846,
+      "coretrieval[11].pad_alpha": 0.0,
+      "coretrieval[11].drop_rho": 0.5,
+      "coretrieval[11].bucket_B": 0,
+      "coretrieval[11].hops": 0,
+      "coretrieval[11].retrieval": "vector",
+      "coretrieval[11].return_overhead": 0.5012375354766846,
+      "coretrieval[11].coretrieval_auc_same_source_negatives": 0.5728179832371726,
+      "coretrieval[11].n_same_source_negatives": 36,
+      "coretrieval[11].variant": {
+        "k": 10,
+        "queries_per_record": 3,
+        "cluster": false,
+        "query_modes": [
+          "sentence"
+        ],
+        "drop_rho": 0.5
+      },
+      "coretrieval[11].seconds": 18.288142442703247,
+      "recall_at_k.recall_at_k": 0.9639484085708342,
+      "recall_at_k.k": 10,
+      "recall_at_k.self_retrieval_at_k": 1.0,
+      "recall_at_k.recall_at_k_mech": 1.0,
+      "recall_at_k.self_retrieval_at_k_mech": 1.0
+    },
+    {
+      "text_mode": "pseudonymize",
+      "mechanism": "isolation_calibrated",
+      "mechanism_params": {
+        "seed": 1,
+        "deterministic": true,
+        "renormalize": false,
+        "delta": 0.1,
+        "subspace_m": 20,
+        "k_target": null
+      },
+      "mechanism_seconds": 0.9393100738525391,
+      "sigma_median": 0.18464185297489166,
+      "noise_norm_over_signal_norm": 10.004660377372863,
+      "coretrieval.coretrieval_auc": 0.5851118261771782,
+      "coretrieval.vector_auc": 0.5797776452529863,
+      "coretrieval.n_same_pairs": 14039,
+      "coretrieval.coretrieval_cov_same_mean": 2.22091384785017e-05,
+      "coretrieval.coretrieval_cov_cross_mean": -6.319785370578757e-07,
+      "coretrieval.coretrieval_delta_cov": 2.284111724293325e-05,
+      "coretrieval.n_queries": 16821,
+      "coretrieval.mean_returned": 10.0,
+      "coretrieval.pad_alpha": 0.0,
+      "coretrieval.drop_rho": 0.0,
+      "coretrieval.bucket_B": 0,
+      "coretrieval.hops": 0,
+      "coretrieval.retrieval": "vector",
+      "coretrieval.return_overhead": 1.0,
+      "coretrieval.coretrieval_auc_same_source_negatives": 0.5920728763523835,
+      "coretrieval.n_same_source_negatives": 36,
+      "coretrieval.variant": {
+        "k": 10,
+        "queries_per_record": 3,
+        "cluster": false
+      },
+      "coretrieval.seconds": 1.2419331073760986,
+      "coretrieval[2].coretrieval_auc": 0.5760842970581463,
+      "coretrieval[2].vector_auc": 0.5797776452529863,
+      "coretrieval[2].n_same_pairs": 14039,
+      "coretrieval[2].coretrieval_cov_same_mean": 2.2201442334335297e-05,
+      "coretrieval[2].coretrieval_cov_cross_mean": -6.347097496472998e-07,
+      "coretrieval[2].coretrieval_delta_cov": 2.283615140186157e-05,
+      "coretrieval[2].n_queries": 14421,
+      "coretrieval[2].mean_returned": 10.0,
+      "coretrieval[2].pad_alpha": 0.0,
+      "coretrieval[2].drop_rho": 0.0,
+      "coretrieval[2].bucket_B": 0,
+      "coretrieval[2].hops": 0,
+      "coretrieval[2].retrieval": "vector",
+      "coretrieval[2].return_overhead": 1.0,
+      "coretrieval[2].coretrieval_auc_same_source_negatives": 0.5889021456102445,
+      "coretrieval[2].n_same_source_negatives": 36,
+      "coretrieval[2].variant": {
+        "k": 10,
+        "queries_per_record": 3,
+        "cluster": false,
+        "query_modes": [
+          "self"
+        ]
+      },
+      "coretrieval[2].seconds": 1.0707192420959473,
+      "coretrieval[3].coretrieval_auc": 0.5705309054781156,
+      "coretrieval[3].vector_auc": 0.5797776452529863,
+      "coretrieval[3].n_same_pairs": 14039,
+      "coretrieval[3].coretrieval_cov_same_mean": 1.7057633158401586e-05,
+      "coretrieval[3].coretrieval_cov_cross_mean": -5.528164024326543e-07,
+      "coretrieval[3].coretrieval_delta_cov": 1.761044950399082e-05,
+      "coretrieval[3].n_queries": 13414,
+      "coretrieval[3].mean_returned": 10.0,
+      "coretrieval[3].pad_alpha": 0.0,
+      "coretrieval[3].drop_rho": 0.0,
+      "coretrieval[3].bucket_B": 0,
+      "coretrieval[3].hops": 0,
+      "coretrieval[3].retrieval": "vector",
+      "coretrieval[3].return_overhead": 1.0,
+      "coretrieval[3].coretrieval_auc_same_source_negatives": 0.512655222356768,
+      "coretrieval[3].n_same_source_negatives": 36,
+      "coretrieval[3].variant": {
+        "k": 10,
+        "queries_per_record": 3,
+        "cluster": false,
+        "query_modes": [
+          "sentence"
+        ]
+      },
+      "coretrieval[3].seconds": 18.236229419708252,
+      "coretrieval[4].coretrieval_auc": 0.529752747114713,
+      "coretrieval[4].vector_auc": 0.5817525304082622,
+      "coretrieval[4].n_same_pairs": 6863,
+      "coretrieval[4].coretrieval_cov_same_mean": 2.5392308089067228e-05,
+      "coretrieval[4].coretrieval_cov_cross_mean": -2.169744220736902e-06,
+      "coretrieval[4].coretrieval_delta_cov": 2.756205140030943e-05,
+      "coretrieval[4].n_queries": 2433,
+      "coretrieval[4].mean_returned": 10.0,
+      "coretrieval[4].pad_alpha": 0.0,
+      "coretrieval[4].drop_rho": 0.0,
+      "coretrieval[4].bucket_B": 0,
+      "coretrieval[4].hops": 0,
+      "coretrieval[4].retrieval": "vector",
+      "coretrieval[4].return_overhead": 1.0,
+      "coretrieval[4].variant": {
+        "k": 10,
+        "cluster": false,
+        "query_modes": [
+          "heldout"
+        ]
+      },
+      "coretrieval[4].seconds": 0.289323091506958,
+      "coretrieval[5].coretrieval_auc": 0.5583412038812323,
+      "coretrieval[5].vector_auc": 0.5622698950280951,
+      "coretrieval[5].n_same_pairs": 10032,
+      "coretrieval[5].coretrieval_cov_same_mean": 1.3011660485062748e-05,
+      "coretrieval[5].coretrieval_cov_cross_mean": -5.96698725985334e-07,
+      "coretrieval[5].coretrieval_delta_cov": 1.3608359040517826e-05,
+      "coretrieval[5].n_queries": 13414,
+      "coretrieval[5].mean_returned": 10.0,
+      "coretrieval[5].pad_alpha": 0.0,
+      "coretrieval[5].drop_rho": 0.0,
+      "coretrieval[5].bucket_B": 0,
+      "coretrieval[5].hops": 0,
+      "coretrieval[5].retrieval": "vector",
+      "coretrieval[5].return_overhead": 1.0,
+      "coretrieval[5].coretrieval_auc_same_source_negatives": 0.4974332137161084,
+      "coretrieval[5].n_same_source_negatives": 36,
+      "coretrieval[5].variant": {
+        "k": 10,
+        "queries_per_record": 3,
+        "cluster": false,
+        "query_modes": [
+          "sentence"
+        ],
+        "min_chunk_gap": 2
+      },
+      "coretrieval[5].seconds": 18.046271324157715,
+      "coretrieval[6].coretrieval_auc": 0.5264320079681983,
+      "coretrieval[6].vector_auc": 0.5642735596816033,
+      "coretrieval[6].n_same_pairs": 4889,
+      "coretrieval[6].coretrieval_cov_same_mean": 1.96184355445439e-05,
+      "coretrieval[6].coretrieval_cov_cross_mean": -2.169744220736902e-06,
+      "coretrieval[6].coretrieval_delta_cov": 2.17881788557861e-05,
+      "coretrieval[6].n_queries": 2433,
+      "coretrieval[6].mean_returned": 10.0,
+      "coretrieval[6].pad_alpha": 0.0,
+      "coretrieval[6].drop_rho": 0.0,
+      "coretrieval[6].bucket_B": 0,
+      "coretrieval[6].hops": 0,
+      "coretrieval[6].retrieval": "vector",
+      "coretrieval[6].return_overhead": 1.0,
+      "coretrieval[6].variant": {
+        "k": 10,
+        "cluster": false,
+        "query_modes": [
+          "heldout"
+        ],
+        "min_chunk_gap": 2
+      },
+      "coretrieval[6].seconds": 0.2271864414215088,
+      "coretrieval[7].coretrieval_auc": 0.9973366704428605,
+      "coretrieval[7].vector_auc": 0.5797776452529863,
+      "coretrieval[7].n_same_pairs": 14039,
+      "coretrieval[7].coretrieval_cov_same_mean": 0.057682689279317856,
+      "coretrieval[7].coretrieval_cov_cross_mean": -3.8932656025281176e-05,
+      "coretrieval[7].coretrieval_delta_cov": 0.05772162228822708,
+      "coretrieval[7].n_queries": 13414,
+      "coretrieval[7].mean_returned": 292.16973876953125,
+      "coretrieval[7].pad_alpha": 0.0,
+      "coretrieval[7].drop_rho": 0.0,
+      "coretrieval[7].bucket_B": 5,
+      "coretrieval[7].hops": 0,
+      "coretrieval[7].retrieval": "vector",
+      "coretrieval[7].return_overhead": 29.216973876953126,
+      "coretrieval[7].coretrieval_auc_same_source_negatives": 1.0,
+      "coretrieval[7].n_same_source_negatives": 36,
+      "coretrieval[7].coretrieval_auc_within_bucket": 0.5040992215480207,
+      "coretrieval[7].variant": {
+        "k": 10,
+        "queries_per_record": 3,
+        "cluster": false,
+        "query_modes": [
+          "sentence"
+        ],
+        "bucket_B": 5
+      },
+      "coretrieval[7].seconds": 20.07789897918701,
+      "coretrieval[8].coretrieval_auc": 0.9946227785945333,
+      "coretrieval[8].vector_auc": 0.5797776452529863,
+      "coretrieval[8].n_same_pairs": 14039,
+      "coretrieval[8].coretrieval_cov_same_mean": 0.10404372215270996,
+      "coretrieval[8].coretrieval_cov_cross_mean": -3.414816819713451e-05,
+      "coretrieval[8].coretrieval_delta_cov": 0.10407786816358566,
+      "coretrieval[8].n_queries": 13414,
+      "coretrieval[8].mean_returned": 564.2373046875,
+      "coretrieval[8].pad_alpha": 0.0,
+      "coretrieval[8].drop_rho": 0.0,
+      "coretrieval[8].bucket_B": 10,
+      "coretrieval[8].hops": 0,
+      "coretrieval[8].retrieval": "vector",
+      "coretrieval[8].return_overhead": 56.42373046875,
+      "coretrieval[8].coretrieval_auc_same_source_negatives": 1.0,
+      "coretrieval[8].n_same_source_negatives": 36,
+      "coretrieval[8].coretrieval_auc_within_bucket": 0.5092702213207972,
+      "coretrieval[8].variant": {
+        "k": 10,
+        "queries_per_record": 3,
+        "cluster": false,
+        "query_modes": [
+          "sentence"
+        ],
+        "bucket_B": 10
+      },
+      "coretrieval[8].seconds": 20.28775930404663,
+      "coretrieval[9].coretrieval_auc": 0.989220005867164,
+      "coretrieval[9].vector_auc": 0.5797776452529863,
+      "coretrieval[9].n_same_pairs": 14039,
+      "coretrieval[9].coretrieval_cov_same_mean": 0.17158500850200653,
+      "coretrieval[9].coretrieval_cov_cross_mean": 0.0001850406697485596,
+      "coretrieval[9].coretrieval_delta_cov": 0.17139996588230133,
+      "coretrieval[9].n_queries": 13414,
+      "coretrieval[9].mean_returned": 1061.2747802734375,
+      "coretrieval[9].pad_alpha": 0.0,
+      "coretrieval[9].drop_rho": 0.0,
+      "coretrieval[9].bucket_B": 20,
+      "coretrieval[9].hops": 0,
+      "coretrieval[9].retrieval": "vector",
+      "coretrieval[9].return_overhead": 106.12747802734376,
+      "coretrieval[9].coretrieval_auc_same_source_negatives": 1.0,
+      "coretrieval[9].n_same_source_negatives": 36,
+      "coretrieval[9].coretrieval_auc_within_bucket": 0.5032458474370651,
+      "coretrieval[9].variant": {
+        "k": 10,
+        "queries_per_record": 3,
+        "cluster": false,
+        "query_modes": [
+          "sentence"
+        ],
+        "bucket_B": 20
+      },
+      "coretrieval[9].seconds": 20.489190340042114,
+      "coretrieval[10].coretrieval_auc": 0.5158970598531242,
+      "coretrieval[10].vector_auc": 0.5797776452529863,
+      "coretrieval[10].n_same_pairs": 14039,
+      "coretrieval[10].coretrieval_cov_same_mean": 1.6475871234433725e-05,
+      "coretrieval[10].coretrieval_cov_cross_mean": -8.844670446706004e-06,
+      "coretrieval[10].coretrieval_delta_cov": 2.532054168113973e-05,
+      "coretrieval[10].n_queries": 13414,
+      "coretrieval[10].mean_returned": 249.71380615234375,
+      "coretrieval[10].pad_alpha": 0.05,
+      "coretrieval[10].drop_rho": 0.0,
+      "coretrieval[10].bucket_B": 0,
+      "coretrieval[10].hops": 0,
+      "coretrieval[10].retrieval": "vector",
+      "coretrieval[10].return_overhead": 24.971380615234374,
+      "coretrieval[10].coretrieval_auc_same_source_negatives": 0.4652268284382396,
+      "coretrieval[10].n_same_source_negatives": 36,
+      "coretrieval[10].variant": {
+        "k": 10,
+        "queries_per_record": 3,
+        "cluster": false,
+        "query_modes": [
+          "sentence"
+        ],
+        "pad_alpha": 0.05
+      },
+      "coretrieval[10].seconds": 18.452596426010132,
+      "coretrieval[11].coretrieval_auc": 0.535947739246081,
+      "coretrieval[11].vector_auc": 0.5797776452529863,
+      "coretrieval[11].n_same_pairs": 14039,
+      "coretrieval[11].coretrieval_cov_same_mean": 4.161795004620217e-06,
+      "coretrieval[11].coretrieval_cov_cross_mean": -2.715349580739712e-07,
+      "coretrieval[11].coretrieval_delta_cov": 4.433330104802735e-06,
+      "coretrieval[11].n_queries": 13414,
+      "coretrieval[11].mean_returned": 5.012375354766846,
+      "coretrieval[11].pad_alpha": 0.0,
+      "coretrieval[11].drop_rho": 0.5,
+      "coretrieval[11].bucket_B": 0,
+      "coretrieval[11].hops": 0,
+      "coretrieval[11].retrieval": "vector",
+      "coretrieval[11].return_overhead": 0.5012375354766846,
+      "coretrieval[11].coretrieval_auc_same_source_negatives": 0.4625972489335265,
+      "coretrieval[11].n_same_source_negatives": 36,
+      "coretrieval[11].variant": {
+        "k": 10,
+        "queries_per_record": 3,
+        "cluster": false,
+        "query_modes": [
+          "sentence"
+        ],
+        "drop_rho": 0.5
+      },
+      "coretrieval[11].seconds": 18.09576392173767,
+      "recall_at_k.recall_at_k": 0.1772415227792802,
+      "recall_at_k.k": 10,
+      "recall_at_k.self_retrieval_at_k": 0.8071562304971915,
+      "recall_at_k.recall_at_k_mech": 0.17884335344289579,
+      "recall_at_k.self_retrieval_at_k_mech": 0.812565009361348
+    }
+  ],
+  "extras": {},
+  "seconds": 315.8704218864441,
+  "log": [
+    "[11:28:46] corpus pmc_patients: {'name': 'pmc_patients', 'n_records': 800, 'n_subjects': 800, 'records_per_subject_mean': 1.0, 'multi_admission_subjects': 0, 'words_per_record_mean': 339.0875, 'n_phi_spans': 0}",
+    "[11:28:46] chunked to 60 words: {'name': 'pmc_patients_w60', 'n_records': 4807, 'n_subjects': 800, 'records_per_subject_mean': 6.00875, 'multi_admission_subjects': 800, 'words_per_record_mean': 56.3490742666944, 'n_phi_spans': 0}",
+    "[11:28:50] embedder gtr_vec2text on cuda",
+    "[11:29:17] text protection 'pseudonymize' with detector 'hf_ner' in 27.4s",
+    "[11:29:25] index context k=20 metric=l2: median LID=34.7 median r_k=0.4733",
+    "[11:31:41]   pseudonymize identity               coretrieval_auc=0.785  coretrieval_auc=0.662  coretrieval_auc=0.658  coretrieval_auc=0.583  coretrieval_auc=0.624  coretrieval_auc=0.568  coretrieval_auc=0.997  coretrieval_auc=0.994  coretrieval_auc=0.989  coretrieval_auc=0.548  coretrieval_auc=0.585  recall_at_k=0.964",
+    "[11:33:59]   pseudonymize isolation_calibrated   coretrieval_auc=0.585  coretrieval_auc=0.576  coretrieval_auc=0.571  coretrieval_auc=0.530  coretrieval_auc=0.558  coretrieval_auc=0.526  coretrieval_auc=0.997  coretrieval_auc=0.995  coretrieval_auc=0.989  coretrieval_auc=0.516  coretrieval_auc=0.536  recall_at_k=0.177"
+  ]
+}

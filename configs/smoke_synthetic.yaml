@@ -1,0 +1,20 @@
+# Fast end-to-end smoke test: no model downloads, ~20 s on a laptop.
+seed: 0
+dataset: {name: synthetic, n_subjects: 80, admissions: [2, 4], rare_fraction: 0.12, seed: 0}
+embedder: {name: hash, dim: 128}
+knn: {k: 20, metric: l2}
+text_modes:
+  - {mode: none}
+  - {mode: pseudonymize, detector: oracle, surrogate: {key: smoke-key}}
+  - {mode: redact, detector: oracle}
+mechanisms:
+  - {name: identity}
+  - {name: gaussian_static, sigma_rel: 0.25}
+  - {name: isolation_calibrated, delta: 0.1}
+  - {name: isolation_calibrated, delta: 0.1, subspace_m: 10}
+attacks:
+  - {name: nn_reident}
+  - {name: content_linkage}
+  - {name: coretrieval, k: 10, queries_per_record: 2, cluster: false}
+metrics:
+  - {name: recall_at_k, k: 10, metric: cosine}

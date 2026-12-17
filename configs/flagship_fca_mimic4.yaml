@@ -1,0 +1,28 @@
+# The decisive run on real multi-admission notes. Credentialed MIMIC-IV-Note only; run by a
+# credentialed person, then share ONLY the output of `clinbench export-safe`.
+# Same-subject pairs come from DIFFERENT admissions; held-out queries owe nothing to the
+# attacked patients; subject queries are deliberately absent (they inflate the signal).
+extends: flagship_fca.yaml
+dataset: {name: mimic4_note, path: data_cache/mimic4_note/discharge.csv.gz, max_records: 4000, min_admissions: 2, seed: 0}
+mechanisms:
+  - {name: identity}
+  # N = 1033 patients on seed 0. eps 4.50 = admitted for any N >= 1000 (ln(N tau));
+  # delta 9e-7 per pair keeps delta (N - 1) <= 1e-3 for N <= 1112. Sweep matches final_pmc.
+  - {name: gaussian_subject, eps: 1.0, delta: 9.0e-7}
+  - {name: gaussian_subject, eps: 4.5, delta: 9.0e-7}
+  - {name: gaussian_subject, eps: 16.0, delta: 9.0e-7}
+  - {name: gaussian_subject, eps: 64.0, delta: 9.0e-7}
+  - {name: gaussian_subject, eps: 256.0, delta: 9.0e-7}
+  - {name: isolation_calibrated, delta: 0.1, subspace_m: 20}
+attacks:
+  - {name: nn_reident}
+  - {name: content_linkage}
+  - {name: coretrieval, k: 10, queries_per_record: 3, cluster: false, query_modes: [sentence], cross_record_only: true}
+  - {name: coretrieval, k: 10, cluster: false, query_modes: [heldout], cross_record_only: true}
+  - {name: coretrieval, k: 10, queries_per_record: 3, cluster: false, query_modes: [sentence], cross_record_only: true, bucket_B: 12}
+  - {name: coretrieval, k: 10, queries_per_record: 3, cluster: false, query_modes: [sentence], cross_record_only: true, pad_alpha: 0.05}
+  - {name: token_linkage, n_custodians: 3, threshold: 2, n_open: 30, n_pet: 30, n_erase: 3}
+  - {name: session_km, K: 5, m: 2, extra_s: 3, source: entities, top_terms: 25}
+  - {name: session_km, K: 12, m: 2, extra_s: 3, source: entities, top_terms: 25}
+  - {name: anonymity_composition, Ks: [5, 12], Bs: [0, 12, 20], m: 2, top_terms: 25}
+  - {name: answer_leakage, llm: dummy, n_questions: 500, k: 5}

@@ -1,0 +1,17 @@
+# The versions used for the paper. On a GPU machine, install the CUDA build of torch.
+torch>=2.6
+numpy>=2.0
+scipy>=1.13
+scikit-learn>=1.5
+pandas>=2.2
+matplotlib>=3.9
+pyyaml>=6.0
+tqdm>=4.66
+requests>=2.31
+pytest>=8.0
+huggingface_hub>=0.26,<1.0     # transformers 4.x needs hub < 1
+transformers==4.46.3
+faiss-cpu>=1.8
+datasets>=3.0,<4
+rouge-score>=0.1.2
+tokenizers<0.21

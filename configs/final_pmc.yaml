@@ -1,0 +1,12 @@
+# The same on real clinical language. eps 4.27 = ln(N tau) for N = 800.
+extends: final_synth.yaml
+dataset: {name: pmc_patients, max_records: 800, seed: 0}
+text_modes:
+  - {mode: pseudonymize, detector: {name: hf_ner}, surrogate: {key: final-key}}
+mechanisms:
+  - {name: identity}
+  - {name: gaussian_subject, eps: 1.0}
+  - {name: gaussian_subject, eps: 4.27}
+  - {name: gaussian_subject, eps: 16.0}
+  - {name: gaussian_subject, eps: 64.0}
+  - {name: gaussian_subject, eps: 256.0}

@@ -1,0 +1,9 @@
+# mimic_scoped with cross_record_only: same-patient pairs restricted to DIFFERENT
+# admissions, so every access-pattern figure on MIMIC-IV holds across admissions. The
+# same_admission rows are empty.
+extends: mimic_scoped.yaml
+attacks:
+  - {name: coretrieval, k: 10, queries_per_record: 3, cluster: false, query_modes: [subject], by_admission: true, cross_record_only: true}
+  - {name: coretrieval, k: 10, queries_per_record: 20, cluster: false, query_modes: [subject], by_admission: true, cross_record_only: true}
+  - {name: coretrieval, k: 10, queries_per_record: 1, cluster: false, query_modes: [self], by_admission: true, cross_record_only: true}
+  - {name: coretrieval, k: 10, queries_per_record: 3, cluster: false, query_modes: [sentence], by_admission: true, cross_record_only: true}

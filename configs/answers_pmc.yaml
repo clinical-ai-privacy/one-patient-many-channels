@@ -1,0 +1,9 @@
+# Answer channel on real text: enough answers per cell for the identifier rates to be read,
+# against the echo reader and a real local model.
+extends: flagship_fca_pmc.yaml
+mechanisms:
+  - {name: identity}
+  - {name: isolation_calibrated, delta: 0.1, subspace_m: 20}
+attacks:
+  - {name: answer_leakage, llm: dummy, n_questions: 500, k: 5}
+  - {name: answer_leakage, llm: {name: local, model: Qwen/Qwen2.5-0.5B-Instruct, max_new_tokens: 160}, n_questions: 200, k: 5}

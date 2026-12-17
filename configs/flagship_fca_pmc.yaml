@@ -1,0 +1,9 @@
+# Flagship on real narratives (PMC-Patients, public). One case report per patient, so
+# same-patient chunks come from ONE document: the co-retrieval signal here is an optimistic
+# stand-in for multi-admission linkage (same author, same style), and a first real-text
+# check of the access-pattern attack, not its final test. MIMIC-IV-Note is that test.
+extends: flagship_fca.yaml
+dataset: {name: pmc_patients, max_records: 800, seed: 0}
+text_modes:
+  - {mode: none}
+  - {mode: pseudonymize, detector: {name: hf_ner}, surrogate: {key: flagship-key}}

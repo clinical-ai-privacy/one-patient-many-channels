@@ -1,0 +1,10 @@
+.venv*/
+__pycache__/
+*.pyc
+.DS_Store
+results/*
+!results/record_sampled_posterior.txt
+hf_cache/
+data_cache/
+*.log
+*.tar.gz

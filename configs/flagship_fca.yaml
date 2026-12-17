@@ -1,0 +1,25 @@
+# Flagship run on one corpus: the ledger accounts for every channel; tokens make the
+# identity channel accountable; co-retrieval measures and defends the access-pattern
+# channel. `clinbench ledger results/<run>/results.json` prints the table.
+seed: 0
+dataset: {name: synthetic, n_subjects: 300, admissions: [2, 6], rare_fraction: 0.10, seed: 0}
+embedder: {name: gtr_vec2text}
+knn: {k: 20, metric: l2}
+chunk_words: 60
+text_modes:
+  - {mode: pseudonymize, detector: oracle, surrogate: {key: flagship-key}}
+mechanisms:
+  - {name: identity}
+  - {name: gaussian_static, eps: 1.0, delta: 1.0e-5}
+  - {name: isolation_calibrated, delta: 0.1, subspace_m: 20}
+attacks:
+  - {name: nn_reident}                                                      # singling-out floor
+  - {name: content_linkage}                                                 # content floor
+  - {name: coretrieval, k: 10, queries_per_record: 3}                       # access-pattern floor
+  - {name: coretrieval, k: 10, queries_per_record: 3, bucket_B: 10}         # bucket defence
+  - {name: coretrieval, k: 10, queries_per_record: 3, hops: 1, expansion_k: 3}   # agentic host
+  - {name: token_linkage, n_custodians: 3, threshold: 2, n_open: 30, n_pet: 30, n_erase: 3}   # tokens
+  - {name: session_km, K: 5, m: 2, extra_s: 3, source: entities, top_terms: 40}                              # k^m release + session
+  - {name: answer_leakage, llm: dummy, n_questions: 50, k: 5}               # answer channel (echo reader)
+metrics:
+  - {name: recall_at_k, k: 10, metric: cosine}
